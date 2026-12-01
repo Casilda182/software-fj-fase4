@@ -1,0 +1,76 @@
+======================================================================
+ SOFTWARE FJ - Sistema de Gestión de Clientes, Servicios y Reservas
+======================================================================
+
+Operación 1: Registrar cliente válido
+  ✓ Cliente #1: Ana María Gómez (Doc. 1032456789, ana.gomez@correo.com)
+
+Operación 2: Registrar segundo cliente válido
+  ✓ Cliente #2: Luis Pérez (Doc. 79856321, luis.perez@correo.com)
+
+Operación 3: Registrar cliente con correo inválido
+  ✗ Cliente no registrado: Correo inválido: 'carlos-correo.com'.
+
+Operación 4: Registrar cliente sin nombre
+  ✗ Cliente no registrado: El nombre del cliente es obligatorio.
+
+Operación 5: Registrar cliente con documento repetido
+  ✗ Cliente no registrado: Ya existe un cliente con documento 1032456789.
+
+Operación 6: Crear servicio de sala (válido)
+  ✓ Sala 'Sala Innovación' (capacidad 10) - $80,000/h
+
+Operación 7: Crear servicio de alquiler de equipos (válido)
+  ✓ Equipo 'Portátil Dell' (5 unidades) - $15,000/h c/u
+
+Operación 8: Crear servicio de asesoría (válido)
+  ✓ Asesoría 'Asesoría Cloud' en Computación en la nube - $120,000/h
+
+Operación 9: Crear servicio con tarifa negativa (inválido)
+  ✗ Servicio no creado: Tarifa inválida para 'Sala Fantasma': -5000.
+
+Operación 10: Reserva exitosa de sala con IVA
+  ✓ Reserva #9 [PROCESADA] Ana María Gómez -> Sala Innovación, 3 h, total $285,600.00
+
+Operación 11: Reserva exitosa de asesoría nivel experto con descuento
+  ✓ Reserva #10 [PROCESADA] Luis Pérez -> Asesoría Cloud, 2 h, total $436,968.00
+
+Operación 12: Reserva fallida: más asistentes que la capacidad
+  ✗ Reserva fallida: No se pudo crear la reserva por datos incorrectos. | Causa: La sala 'Sala Innovación' tiene capacidad para 10, no para 25.
+
+Operación 13: Reserva fallida: más equipos de los disponibles
+  ✗ Reserva fallida: Solo hay 5 unidades de 'Portátil Dell', se pidieron 9.
+
+Operación 14: Reserva fallida: servicio no disponible
+  ✗ Reserva fallida: El servicio 'Portátil Dell' no está disponible.
+
+Operación 15: Reserva fallida: cliente inexistente (None)
+  ✗ Reserva fallida: La reserva necesita un cliente válido.
+
+Operación 16: Cancelar una reserva e intentar procesarla
+  ✓ Reserva #15 [CONFIRMADA] Ana María Gómez -> Asesoría Cloud, 1 h, total sin calcular
+  ✓ Reserva #15 [CANCELADA] Ana María Gómez -> Asesoría Cloud, 1 h, total sin calcular
+  ✗ Operación bloqueada: Solo se procesan reservas confirmadas (estado: CANCELADA).
+
+Operación 17: Procesar reserva con descuento imposible (150 %)
+  ✓ Reserva #16 [CONFIRMADA] Luis Pérez -> Sala Innovación, 2 h, total sin calcular
+  ✗ La reserva #16 no se pudo procesar. | Causa: Descuento fuera de rango: 1.5.
+
+Operación 18: Variantes del cálculo de costos (sobrecarga)
+  Costo base 4 h:            $480,000.00
+  Con IVA:                   $571,200.00
+  Con 15 % de descuento:     $408,000.00
+  IVA + descuento + experto: $825,384.00
+
+======================================================================
+ RESUMEN
+======================================================================
+Clientes registrados: 2
+Servicios creados:    3
+Reservas creadas:     4
+  - Reserva #9 [PROCESADA] Ana María Gómez -> Sala Innovación, 3 h, total $285,600.00
+  - Reserva #10 [PROCESADA] Luis Pérez -> Asesoría Cloud, 2 h, total $436,968.00
+  - Reserva #15 [CANCELADA] Ana María Gómez -> Asesoría Cloud, 1 h, total sin calcular
+  - Reserva #16 [CONFIRMADA] Luis Pérez -> Sala Innovación, 2 h, total sin calcular
+
+Todos los eventos y errores quedaron en el archivo 'software_fj.log'.

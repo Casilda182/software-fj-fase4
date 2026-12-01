@@ -349,7 +349,7 @@ class Reserva(EntidadSistema):  # La reserva une cliente, servicio, duración y 
 
     def procesar(self, impuesto=IVA, descuento=None):  # Procesa la reserva y calcula el total
         if self.__estado != "CONFIRMADA":  # Solo se procesa una reserva confirmada
-            raise OperacionNoPermitidaError(f"Solo se procesan reservas confirmadas (estado: {self.__estado}).")
+            raise OperacionNoPermitidaError(f"Solo se procesan reservas confirmadas (estado: {self.__estado}).")  # Error
         try:  # Intenta calcular el costo
             self.total = self.servicio.calcular_costo(  # Llama al cálculo del servicio
                 self.duracion, impuesto=impuesto, descuento=descuento, **self.parametros)  # Con sus parámetros
@@ -423,7 +423,7 @@ class SistemaSoftwareFJ:  # Administra todas las listas en memoria
             print(f"  ✓ {reserva}")  # Muestra la reserva
             return reserva  # Devuelve la reserva
         finally:  # Se ejecuta siempre
-            registrar_log("DEBUG", f"Intento de reserva finalizado (total reservas: {len(self.reservas)}).")
+            registrar_log("DEBUG", f"Intento de reserva finalizado (total reservas: {len(self.reservas)}).")  # Registra el cierre
 
 
 # =============================================================================
@@ -457,32 +457,32 @@ def main():  # Función principal del programa
         "Carlos Ruiz", "1020304050", "carlos-correo.com", "3001234567"))  # Error: correo sin @
     operacion(4, "Registrar cliente sin nombre", lambda: sistema.registrar_cliente(
         "", "1099887766", "x@correo.com", "3001234567"))  # Error: falta el nombre
-    operacion(4.1, "Registrar cliente con documento repetido", lambda: sistema.registrar_cliente(
+    operacion(5, "Registrar cliente con documento repetido", lambda: sistema.registrar_cliente(
         "Ana Gómez", "1032456789", "otra@correo.com", "3001234567"))  # Error: documento duplicado
 
     # --- Servicios ---
-    sala = operacion(5, "Crear servicio de sala (válido)", lambda: sistema.agregar_servicio(
+    sala = operacion(6, "Crear servicio de sala (válido)", lambda: sistema.agregar_servicio(
         ReservaSala, "Sala Innovación", 80000, capacidad=10))  # Servicio correcto
-    portatil = operacion(6, "Crear servicio de alquiler de equipos (válido)", lambda: sistema.agregar_servicio(
+    portatil = operacion(7, "Crear servicio de alquiler de equipos (válido)", lambda: sistema.agregar_servicio(
         AlquilerEquipo, "Portátil Dell", 15000, unidades_disponibles=5))  # Servicio correcto
-    asesoria = operacion(7, "Crear servicio de asesoría (válido)", lambda: sistema.agregar_servicio(
+    asesoria = operacion(8, "Crear servicio de asesoría (válido)", lambda: sistema.agregar_servicio(
         AsesoriaEspecializada, "Asesoría Cloud", 120000, area="Computación en la nube"))  # Servicio correcto
-    operacion(8, "Crear servicio con tarifa negativa (inválido)", lambda: sistema.agregar_servicio(
+    operacion(9, "Crear servicio con tarifa negativa (inválido)", lambda: sistema.agregar_servicio(
         ReservaSala, "Sala Fantasma", -5000, capacidad=4))  # Error: tarifa negativa
 
     # --- Reservas ---
-    operacion(9, "Reserva exitosa de sala con IVA", lambda: sistema.crear_reserva(
+    operacion(10, "Reserva exitosa de sala con IVA", lambda: sistema.crear_reserva(
         ana, sala, 3, asistentes=8))  # Reserva correcta
-    operacion(10, "Reserva exitosa de asesoría nivel experto con descuento", lambda: sistema.crear_reserva(
+    operacion(11, "Reserva exitosa de asesoría nivel experto con descuento", lambda: sistema.crear_reserva(
         luis, asesoria, 2, nivel="experto", descuento_cliente=0.10))  # Reserva correcta con descuento
-    operacion(11, "Reserva fallida: más asistentes que la capacidad", lambda: sistema.crear_reserva(
+    operacion(12, "Reserva fallida: más asistentes que la capacidad", lambda: sistema.crear_reserva(
         luis, sala, 2, asistentes=25))  # Error encadenado: capacidad superada
-    operacion(12, "Reserva fallida: más equipos de los disponibles", lambda: sistema.crear_reserva(
+    operacion(13, "Reserva fallida: más equipos de los disponibles", lambda: sistema.crear_reserva(
         ana, portatil, 5, cantidad=9))  # Error: inventario insuficiente
-    operacion(13, "Reserva fallida: servicio no disponible", lambda: (
+    operacion(14, "Reserva fallida: servicio no disponible", lambda: (
         portatil.cambiar_disponibilidad(False),  # Desactiva el servicio
         sistema.crear_reserva(ana, portatil, 4, cantidad=2))[1])  # Intenta reservarlo y falla
-    operacion(14, "Reserva fallida: cliente inexistente (None)", lambda: sistema.crear_reserva(
+    operacion(15, "Reserva fallida: cliente inexistente (None)", lambda: sistema.crear_reserva(
         None, asesoria, 1))  # Error: el cliente no se registró
 
     # --- Operaciones sobre el estado de las reservas ---
@@ -496,7 +496,7 @@ def main():  # Función principal del programa
             registrar_log("WARNING", f"Operación bloqueada: {error}")  # Lo registra
             print(f"  ✗ Operación bloqueada: {error}")  # Lo muestra
 
-    operacion(15, "Cancelar una reserva e intentar procesarla", cancelar_y_reintentar)  # Ejecuta la prueba
+    operacion(16, "Cancelar una reserva e intentar procesarla", cancelar_y_reintentar)  # Ejecuta la prueba
 
     def calculo_inconsistente():  # Prueba de un cálculo inconsistente
         reserva = sistema.crear_reserva(luis, sala, 2, procesar=False, asistentes=4)  # Reserva confirmada
@@ -506,7 +506,7 @@ def main():  # Función principal del programa
             registrar_log("ERROR", f"{error} | Causa: {error.__cause__}")  # Lo registra con la causa
             print(f"  ✗ {error} | Causa: {error.__cause__}")  # Lo muestra
 
-    operacion(16, "Procesar reserva con descuento imposible (150 %)", calculo_inconsistente)  # Ejecuta la prueba
+    operacion(17, "Procesar reserva con descuento imposible (150 %)", calculo_inconsistente)  # Ejecuta la prueba
 
     # --- Variantes del método sobrecargado ---
     def variantes_costo():  # Muestra las variantes de calcular_costo
@@ -516,7 +516,7 @@ def main():  # Función principal del programa
         print(f"  IVA + descuento + experto: "  # Con todo
               f"${asesoria.calcular_costo(4, IVA, 0.15, nivel='experto'):,.2f}")  # Variante completa
 
-    operacion(17, "Variantes del cálculo de costos (sobrecarga)", variantes_costo)  # Ejecuta la prueba
+    operacion(18, "Variantes del cálculo de costos (sobrecarga)", variantes_costo)  # Ejecuta la prueba
 
     # --- Resumen ---
     print("\n" + "=" * 70)  # Línea decorativa
