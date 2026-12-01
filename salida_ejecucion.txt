@@ -3,74 +3,138 @@
 ======================================================================
 
 Operación 1: Registrar cliente válido
-  ✓ Cliente #1: Ana María Gómez (Doc. 1032456789, ana.gomez@correo.com)
+  ✓ C-001 Ana María Gómez (Doc. 1032456789, ana.gomez@correo.com)
 
 Operación 2: Registrar segundo cliente válido
-  ✓ Cliente #2: Luis Pérez (Doc. 79856321, luis.perez@correo.com)
+  ✓ C-002 Luis Pérez (Doc. 79856321, luis.perez@correo.com)
 
-Operación 3: Registrar cliente con correo inválido
-  ✗ Cliente no registrado: Correo inválido: 'carlos-correo.com'.
+Operación 3: Registrar tercer cliente válido
+  ✓ C-003 Marta Rojas (Doc. 52123987, marta.rojas@empresa.co)
 
-Operación 4: Registrar cliente sin nombre
-  ✗ Cliente no registrado: El nombre del cliente es obligatorio.
+Operación 4: Registrar cliente con correo inválido
+  ✗ DatosInvalidosError: Correo inválido: 'carlos-correo.com'.
 
-Operación 5: Registrar cliente con documento repetido
-  ✗ Cliente no registrado: Ya existe un cliente con documento 1032456789.
+Operación 5: Registrar cliente sin nombre
+  ✗ ParametroFaltanteError: El nombre del cliente es obligatorio.
 
-Operación 6: Crear servicio de sala (válido)
-  ✓ Sala 'Sala Innovación' (capacidad 10) - $80,000/h
+Operación 6: Registrar cliente con documento repetido
+  ✗ DatosInvalidosError: Ya existe un cliente con documento 1032456789.
 
-Operación 7: Crear servicio de alquiler de equipos (válido)
-  ✓ Equipo 'Portátil Dell' (5 unidades) - $15,000/h c/u
+Operación 7: Crear servicio de sala
+  ✓ S-001 Sala 'Sala Innovación' - $80,000/h - capacidad 10 personas (activo)
 
-Operación 8: Crear servicio de asesoría (válido)
-  ✓ Asesoría 'Asesoría Cloud' en Computación en la nube - $120,000/h
+Operación 8: Crear servicio de alquiler de equipos
+  ✓ S-002 Alquiler de equipo 'Portátil Dell' - $15,000/h - 5 unidades (activo)
 
-Operación 9: Crear servicio con tarifa negativa (inválido)
-  ✗ Servicio no creado: Tarifa inválida para 'Sala Fantasma': -5000.
+Operación 9: Crear servicio de asesoría
+  ✓ S-003 Asesoría 'Asesoría Cloud' - $120,000/h - área: Computación en la nube (activo)
 
-Operación 10: Reserva exitosa de sala con IVA
-  ✓ Reserva #9 [PROCESADA] Ana María Gómez -> Sala Innovación, 3 h, total $285,600.00
+Operación 10: Crear servicio con tarifa negativa
+  ✗ DatosInvalidosError: Tarifa inválida para 'Sala Fantasma': -5000. Debe ser mayor que cero.
 
-Operación 11: Reserva exitosa de asesoría nivel experto con descuento
-  ✓ Reserva #10 [PROCESADA] Luis Pérez -> Asesoría Cloud, 2 h, total $436,968.00
+Operación 11: Crear asesoría sin área de especialidad
+  ✗ ParametroFaltanteError: Faltan datos para crear el servicio. | Causa: TypeError: AsesoriaEspecializada.__init__() missing 1 required positional argument: 'area'
 
-Operación 12: Reserva fallida: más asistentes que la capacidad
-  ✗ Reserva fallida: No se pudo crear la reserva por datos incorrectos. | Causa: La sala 'Sala Innovación' tiene capacidad para 10, no para 25.
+Operación 12: Reservar la sala el 3 de diciembre a las 9:00
+  ✓ R-001 [PENDIENTE] Ana María Gómez -> Sala Innovación, 2026-12-03 09:00 (3 h), sin cobrar
 
-Operación 13: Reserva fallida: más equipos de los disponibles
-  ✗ Reserva fallida: Solo hay 5 unidades de 'Portátil Dell', se pidieron 9.
+Operación 13: Confirmar y cobrar la reserva de sala (factura)
+  ✓ ==============================================
+SOFTWARE FJ - FACTURA F-0001
+==============================================
+Fecha:     2026-11-30 19:37
+Cliente:   Ana María Gómez (Doc. 1032456789)
+Reserva:   R-001 - Sala 'Sala Innovación'
+Horario:   2026-12-03 09:00 a 12:00 (3 h)
+----------------------------------------------
+Subtotal:                 $    240,000.00
+Descuento (0%):           -$          0.00
+IVA (19%):                 $     45,600.00
+TOTAL:                    $    285,600.00
+==============================================
 
-Operación 14: Reserva fallida: servicio no disponible
-  ✗ Reserva fallida: El servicio 'Portátil Dell' no está disponible.
+Operación 14: Reservar 3 portátiles el 4 de diciembre
+  ✓ R-002 [PENDIENTE] Luis Pérez -> Portátil Dell, 2026-12-04 08:00 (10 h), sin cobrar
 
-Operación 15: Reserva fallida: cliente inexistente (None)
-  ✗ Reserva fallida: La reserva necesita un cliente válido.
+Operación 15: Reservar la sala en un horario que se cruza
+  ✗ ConflictoHorarioError: 'Sala Innovación' no tiene cupo entre 2026-12-03 11:00 y 13:00: ocupadas 1 de 1, se piden 1.
 
-Operación 16: Cancelar una reserva e intentar procesarla
-  ✓ Reserva #15 [CONFIRMADA] Ana María Gómez -> Asesoría Cloud, 1 h, total sin calcular
-  ✓ Reserva #15 [CANCELADA] Ana María Gómez -> Asesoría Cloud, 1 h, total sin calcular
-  ✗ Operación bloqueada: Solo se procesan reservas confirmadas (estado: CANCELADA).
+Operación 16: Reservar 3 portátiles más en el mismo horario
+  ✗ ConflictoHorarioError: 'Portátil Dell' no tiene cupo entre 2026-12-04 12:00 y 16:00: ocupadas 3 de 5, se piden 3.
 
-Operación 17: Procesar reserva con descuento imposible (150 %)
-  ✓ Reserva #16 [CONFIRMADA] Luis Pérez -> Sala Innovación, 2 h, total sin calcular
-  ✗ La reserva #16 no se pudo procesar. | Causa: Descuento fuera de rango: 1.5.
+Operación 17: Reservar la sala para 25 personas
+  ✗ ReservaInvalidaError: No se pudo crear la reserva por datos incorrectos. | Causa: DatosInvalidosError: La sala 'Sala Innovación' tiene capacidad para 10, no para 25.
 
-Operación 18: Variantes del cálculo de costos (sobrecarga)
-  Costo base 4 h:            $480,000.00
-  Con IVA:                   $571,200.00
-  Con 15 % de descuento:     $408,000.00
-  IVA + descuento + experto: $825,384.00
+Operación 18: Reservar en una fecha que ya pasó
+  ✗ ReservaInvalidaError: La fecha 2026-11-20 10:00 ya pasó.
 
-======================================================================
- RESUMEN
-======================================================================
-Clientes registrados: 2
-Servicios creados:    3
-Reservas creadas:     4
-  - Reserva #9 [PROCESADA] Ana María Gómez -> Sala Innovación, 3 h, total $285,600.00
-  - Reserva #10 [PROCESADA] Luis Pérez -> Asesoría Cloud, 2 h, total $436,968.00
-  - Reserva #15 [CANCELADA] Ana María Gómez -> Asesoría Cloud, 1 h, total sin calcular
-  - Reserva #16 [CONFIRMADA] Luis Pérez -> Sala Innovación, 2 h, total sin calcular
+Operación 19: Reservar un servicio desactivado
+  ✗ ServicioNoDisponibleError: El servicio 'Portátil Dell' no está disponible.
+
+Operación 20: Reservar con un cliente que no existe
+  ✗ EntidadNoEncontradaError: No existe un cliente con documento 99999999.
+
+Operación 21: Reservar asesoría para el 1 de diciembre a las 14:00
+  ✓ R-003 [PENDIENTE] Luis Pérez -> Asesoría Cloud, 2026-12-01 14:00 (2 h), sin cobrar
+
+Operación 22: Cancelar con menos de 24 h (con multa)
+  ✓ Multa cobrada: $81,600.00
+
+Operación 23: Cobrar una reserva cancelada
+  ✗ OperacionNoPermitidaError: Solo se procesan reservas confirmadas (R-003 está CANCELADA).
+
+Operación 24: Cobrar con un descuento del 150 %
+  ✗ ReservaInvalidaError: La reserva R-002 no se pudo procesar. | Causa: CalculoInconsistenteError: Descuento fuera de rango: 1.5. Debe estar entre 0 y 0.99.
+
+Operación 25: Cobrar la misma reserva con un descuento válido del 5 %
+  ✓ ==============================================
+SOFTWARE FJ - FACTURA F-0002
+==============================================
+Fecha:     2026-11-30 19:37
+Cliente:   Luis Pérez (Doc. 79856321)
+Reserva:   R-002 - Alquiler de equipo 'Portátil Dell'
+Horario:   2026-12-04 08:00 a 18:00 (10 h)
+----------------------------------------------
+Subtotal:                 $    465,000.00
+Descuento (5%):           -$     23,250.00
+IVA (19%):                 $     83,932.50
+TOTAL:                    $    525,682.50
+==============================================
+
+Operación 26: Cliente frecuente: descuento automático del 10 %
+  ✓ Ana María Gómez tiene 4 reservas pagadas y es frecuente: True. Descuento aplicado en la última: 10%
+
+Operación 27: Sobrecarga de métodos (parámetros opcionales y tipo de dato)
+  ✓ Variantes de calcular_costo() y cotizar() para 4 h de asesoría:
+    calcular_costo(4)                 = $480,000.00
+    calcular_costo(4, impuesto=IVA)   = $571,200.00
+    calcular_costo(4, descuento=0.15) = $408,000.00
+    cotizar(4)              [int]     = $571,200.00
+    cotizar(timedelta(4 h)) [timedelta] = $571,200.00
+    cotizar((inicio, fin))  [tuple]   = $571,200.00
+
+REPORTE DE SOFTWARE FJ
+----------------------------------------
+Clientes: 3  |  Servicios: 3
+Reservas por estado:
+  PENDIENTE   0
+  CONFIRMADA  0
+  PROCESADA   5
+  CANCELADA   1
+Ingresos por tipo de servicio:
+  Sala                 $    285,600.00
+  Alquiler de equipo   $    525,682.50
+  Asesoría             $    414,120.00
+Total facturado:       $  1,225,402.50
+Multas por cancelación: $    81,600.00
+Cliente con más reservas pagadas: Ana María Gómez (4 pagadas)
+
+Reservas registradas:
+  - R-001 [PROCESADA] Ana María Gómez -> Sala Innovación, 2026-12-03 09:00 (3 h), $285,600.00
+  - R-002 [PROCESADA] Luis Pérez -> Portátil Dell, 2026-12-04 08:00 (10 h), $525,682.50
+  - R-003 [CANCELADA] Luis Pérez -> Asesoría Cloud, 2026-12-01 14:00 (2 h), sin cobrar, multa $81,600.00
+  - R-004 [PROCESADA] Ana María Gómez -> Asesoría Cloud, 2026-12-08 10:00 (1 h), $142,800.00
+  - R-005 [PROCESADA] Ana María Gómez -> Asesoría Cloud, 2026-12-09 10:00 (1 h), $142,800.00
+  - R-006 [PROCESADA] Ana María Gómez -> Asesoría Cloud, 2026-12-10 10:00 (1 h), $128,520.00
 
 Todos los eventos y errores quedaron en el archivo 'software_fj.log'.
