@@ -1,0 +1,35 @@
+test_cliente_valido (test_software_fj.TestCliente.test_cliente_valido) ... ok
+test_correo_invalido (test_software_fj.TestCliente.test_correo_invalido) ... ok
+test_documento_repetido (test_software_fj.TestCliente.test_documento_repetido) ... ok
+test_documento_y_telefono_invalidos (test_software_fj.TestCliente.test_documento_y_telefono_invalidos) ... ok
+test_encapsulacion (test_software_fj.TestCliente.test_encapsulacion) ... ok
+test_id_no_se_gasta_con_datos_invalidos (test_software_fj.TestCliente.test_id_no_se_gasta_con_datos_invalidos) ... ok
+test_nombre_vacio (test_software_fj.TestCliente.test_nombre_vacio) ... ok
+test_log_y_oyentes (test_software_fj.TestLogYSimulacion.test_log_y_oyentes) ... ok
+test_oyente_con_error_se_retira (test_software_fj.TestLogYSimulacion.test_oyente_con_error_se_retira) ... ok
+test_simulacion_completa (test_software_fj.TestLogYSimulacion.test_simulacion_completa) ... ok
+test_busquedas_inexistentes (test_software_fj.TestReservas.test_busquedas_inexistentes) ... ok
+test_cancelacion_con_y_sin_multa (test_software_fj.TestReservas.test_cancelacion_con_y_sin_multa) ... ok
+test_capacidad_superada_encadenada (test_software_fj.TestReservas.test_capacidad_superada_encadenada) ... ok
+test_choque_de_horario (test_software_fj.TestReservas.test_choque_de_horario) ... ok
+test_cliente_frecuente (test_software_fj.TestReservas.test_cliente_frecuente) ... ok
+test_cupo_de_equipos (test_software_fj.TestReservas.test_cupo_de_equipos) ... ok
+test_descuento_invalido_no_cambia_estado (test_software_fj.TestReservas.test_descuento_invalido_no_cambia_estado) ... ok
+test_fecha_pasada_y_servicio_inactivo (test_software_fj.TestReservas.test_fecha_pasada_y_servicio_inactivo) ... ok
+test_flujo_completo_con_factura (test_software_fj.TestReservas.test_flujo_completo_con_factura) ... ok
+test_operaciones_no_permitidas (test_software_fj.TestReservas.test_operaciones_no_permitidas) ... ok
+test_reporte (test_software_fj.TestReservas.test_reporte) ... ok
+test_calculo_inconsistente (test_software_fj.TestServicios.test_calculo_inconsistente) ... ok
+test_clase_abstracta_no_se_instancia (test_software_fj.TestServicios.test_clase_abstracta_no_se_instancia) ... ok
+test_faltan_datos_para_crear (test_software_fj.TestServicios.test_faltan_datos_para_crear) ... ok
+test_parametros_invalidos (test_software_fj.TestServicios.test_parametros_invalidos) ... ok
+test_polimorfismo_costo_base (test_software_fj.TestServicios.test_polimorfismo_costo_base) ... ok
+test_recargo_jornada_larga (test_software_fj.TestServicios.test_recargo_jornada_larga) ... ok
+test_sobrecarga_calcular_costo (test_software_fj.TestServicios.test_sobrecarga_calcular_costo) ... ok
+test_sobrecarga_cotizar_por_tipo (test_software_fj.TestServicios.test_sobrecarga_cotizar_por_tipo) ... ok
+test_tarifa_invalida (test_software_fj.TestServicios.test_tarifa_invalida) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 0.010s
+
+OK
